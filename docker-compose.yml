@@ -1,0 +1,21 @@
+services:
+  kurehaber-bot:
+    build: .
+    container_name: kurehaber-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./kurehaber.db:/app/kurehaber.db
+    command: python bot.py
+
+  kurehaber-api:
+    build: .
+    container_name: kurehaber-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./kurehaber.db:/app/kurehaber.db
+    command: uvicorn api:app --host 0.0.0.0 --port 8000
