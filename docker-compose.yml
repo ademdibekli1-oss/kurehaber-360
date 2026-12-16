@@ -1,0 +1,13 @@
+services:
+  kurehaber:
+    build: .
+    container_name: kurehaber
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - TZ_NAME=Europe/Istanbul
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
